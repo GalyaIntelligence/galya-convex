@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tgz
+.DS_Store
+.env
+.env.*
+!.env.example
+coverage/
+*.log
+*.tsbuildinfo
+examples/taste-catalog/node_modules/
+examples/taste-catalog/.env

@@ -1,0 +1,81 @@
+{
+  "name": "@galya/convex",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "private": false,
+  "description": "Convex component for Galya taste APIs — sync a catalog, then search, rerank, ask, and explain relative to a user.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GalyaIntelligence/galya-convex.git"
+  },
+  "keywords": [
+    "galya",
+    "convex",
+    "taste",
+    "search",
+    "rerank",
+    "component"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/client/index.js",
+  "module": "./dist/client/index.js",
+  "types": "./dist/client/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js",
+      "default": "./dist/client/index.js"
+    },
+    "./convex.config.js": {
+      "types": "./dist/component/convex.config.d.ts",
+      "default": "./dist/component/convex.config.js"
+    },
+    "./convex.config": {
+      "types": "./dist/component/convex.config.d.ts",
+      "default": "./dist/component/convex.config.js"
+    },
+    "./_generated/component.js": {
+      "types": "./dist/component/_generated/component.d.ts"
+    },
+    "./_generated/component": {
+      "types": "./dist/component/_generated/component.d.ts"
+    },
+    "./test": "./src/test.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc --project ./tsconfig.build.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test tests/*.test.ts && vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@galya/agents": "^0.2.3"
+  },
+  "peerDependencies": {
+    "convex": "^1.25.0"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@types/node": "^22.20.1",
+    "convex": "^1.42.3",
+    "convex-test": "^0.0.56",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.3",
+    "vitest": "^4.1.11"
+  }
+}
