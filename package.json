@@ -1,11 +1,11 @@
 {
   "name": "@galya/convex",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publishConfig": {
     "access": "public"
   },
   "private": false,
-  "description": "Convex component for Galya taste APIs — sync a catalog, then search, rerank, ask, and explain relative to a user.",
+  "description": "Convex component for Galya: sync your catalog and shopper events durably, then rerank, recommend and search by taste.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -14,8 +14,8 @@
   "keywords": [
     "galya",
     "convex",
-    "taste",
-    "search",
+    "ecommerce",
+    "personalization",
     "rerank",
     "component"
   ],
@@ -50,6 +50,7 @@
   "files": [
     "dist",
     "src",
+    "docs",
     "LICENSE",
     "README.md",
     "CHANGELOG.md"
@@ -60,11 +61,9 @@
   "scripts": {
     "build": "tsc --project ./tsconfig.build.json",
     "lint": "tsc -p tsconfig.json --noEmit",
-    "test": "tsx --test tests/*.test.ts && vitest run",
-    "prepack": "npm run build"
-  },
-  "dependencies": {
-    "@galya/agents": "^0.2.3"
+    "test": "vitest run",
+    "prepack": "npm run build",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "convex": "^1.25.0"
@@ -72,8 +71,8 @@
   "devDependencies": {
     "@edge-runtime/vm": "^5.0.0",
     "@types/node": "^22.20.1",
-    "convex": "^1.42.3",
-    "convex-test": "^0.0.56",
+    "convex": "^1.51.2",
+    "convex-test": "^0.0.76",
     "tsx": "^4.19.0",
     "typescript": "^5.7.3",
     "vitest": "^4.1.11"

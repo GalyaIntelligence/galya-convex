@@ -4,169 +4,156 @@
  *
  * THIS CODE IS AUTOMATICALLY GENERATED.
  *
- * To regenerate, run `npx convex codegen --component-dir ./src/component`.
+ * To regenerate, run `npx convex dev`.
  * @module
  */
 
 import type { FunctionReference } from "convex/server";
 
-type Credentials = {
-  apiKey?: string;
-  workspaceId?: string;
-  baseUrl?: string;
-};
-
-type ContentType = "text" | "image" | "audio" | "video";
-
-type SyncedDocument = {
-  _id: string;
-  _creationTime: number;
-  tableName: string;
-  documentId: string;
-  url: string;
-  galyaEntityId: string;
-  contentType: ContentType;
-  updatedAt: number;
-};
-
 /**
- * App-facing API for `components.galya` after `app.use(galya)`.
- * Component public functions are called with ctx.runQuery / runMutation / runAction
- * (or scheduler.runAfter) — they are not callable from the browser directly.
+ * A utility for referencing a Convex component's exposed API.
+ *
+ * Useful when expecting a parameter like `components.myComponent`.
+ * Usage:
+ * ```ts
+ * async function myFunction(ctx: QueryCtx, component: ComponentApi) {
+ *   return ctx.runQuery(component.someFile.someQuery, { ...args });
+ * }
+ * ```
  */
-export type ComponentApi = {
-  mapping: {
-    get: FunctionReference<
-      "query",
-      "internal",
-      { tableName: string; documentId: string },
-      SyncedDocument | null
-    >;
+export type ComponentApi<Name extends string | undefined = string | undefined> =
+  {
+    api: {
+      getItem: FunctionReference<
+        "action",
+        "internal",
+        { id: string; schema?: string },
+        any,
+        Name
+      >;
+      listItems: FunctionReference<
+        "action",
+        "internal",
+        {
+          cursor?: string;
+          include?: string;
+          schema?: string;
+          status?: "pending" | "ready" | "failed";
+          where?: string;
+        },
+        any,
+        Name
+      >;
+      recommend: FunctionReference<
+        "action",
+        "internal",
+        {
+          excludeInteracted?: boolean;
+          limit?: number;
+          schema?: string;
+          timeoutMs?: number;
+          userId: string;
+          where?: string;
+        },
+        any,
+        Name
+      >;
+      rerank: FunctionReference<
+        "action",
+        "internal",
+        {
+          itemIds: Array<string>;
+          schema?: string;
+          timeoutMs?: number;
+          userId: string;
+          where?: string;
+        },
+        any,
+        Name
+      >;
+      schemas: FunctionReference<"action", "internal", {}, any, Name>;
+      search: FunctionReference<
+        "action",
+        "internal",
+        {
+          limit?: number;
+          query: string;
+          schema?: string;
+          timeoutMs?: number;
+          userId?: string;
+          where?: string;
+        },
+        any,
+        Name
+      >;
+      taste: FunctionReference<
+        "action",
+        "internal",
+        { schema?: string; userId: string },
+        any,
+        Name
+      >;
+      user: FunctionReference<"action", "internal", { body: any }, any, Name>;
+    };
+    queue: {
+      enqueueDeleteItem: FunctionReference<
+        "mutation",
+        "internal",
+        { itemId: string; schema: string },
+        any,
+        Name
+      >;
+      enqueueDeleteUser: FunctionReference<
+        "mutation",
+        "internal",
+        { userId: string },
+        any,
+        Name
+      >;
+      enqueueInteractions: FunctionReference<
+        "mutation",
+        "internal",
+        {
+          interactions: Array<{
+            at?: string;
+            context?: any;
+            dwell_ms?: number;
+            id?: string;
+            item_id: string;
+            tag: string;
+          }>;
+          schema: string;
+          userId: string;
+        },
+        any,
+        Name
+      >;
+      enqueueItems: FunctionReference<
+        "mutation",
+        "internal",
+        {
+          items: Array<{
+            id: string;
+            image_url?: string;
+            metadata?: any;
+            readout?: any;
+            text?: string;
+            title?: string;
+          }>;
+          schema: string;
+        },
+        any,
+        Name
+      >;
+      itemSync: FunctionReference<
+        "query",
+        "internal",
+        { itemIds: Array<string>; schema: string },
+        any,
+        Name
+      >;
+      kick: FunctionReference<"mutation", "internal", {}, any, Name>;
+      retryFailed: FunctionReference<"mutation", "internal", {}, any, Name>;
+      status: FunctionReference<"query", "internal", {}, any, Name>;
+    };
   };
-  galya: {
-    indexDocument: FunctionReference<
-      "action",
-      "internal",
-      {
-        tableName: string;
-        documentId: string;
-        url: string;
-        content?: string;
-        type?: ContentType;
-        credentials?: Credentials;
-      },
-      {
-        tableName: string;
-        documentId: string;
-        galyaEntityId: string;
-        created: boolean;
-      }
-    >;
-    deleteDocument: FunctionReference<
-      "action",
-      "internal",
-      {
-        tableName: string;
-        documentId: string;
-        galyaEntityId?: string;
-        credentials?: Credentials;
-      },
-      { deleted: boolean; galyaEntityId?: string }
-    >;
-    backfillPage: FunctionReference<
-      "action",
-      "internal",
-      {
-        items: Array<{
-          tableName: string;
-          documentId: string;
-          url: string;
-          content?: string;
-          type?: ContentType;
-          galyaEntityId?: string;
-        }>;
-        credentials?: Credentials;
-      },
-      | { status: "complete"; mappings: Array<{ tableName: string; documentId: string; galyaEntityId: string }> }
-      | { status: "submitted"; jobId: string }
-    >;
-    ensureUser: FunctionReference<
-      "action",
-      "internal",
-      { userId?: string; name?: string; credentials?: Credentials },
-      { userId: string; created: boolean }
-    >;
-    link: FunctionReference<
-      "action",
-      "internal",
-      {
-        userId?: string;
-        userName?: string;
-        tableName?: string;
-        documentId?: string;
-        url?: string;
-        content?: string;
-        type?: ContentType;
-        contentEntityId?: string;
-        rel?: "about" | "authored_by" | "member_of" | "references";
-        weight?: number;
-        credentials?: Credentials;
-      },
-      Record<string, unknown>
-    >;
-    search: FunctionReference<
-      "action",
-      "internal",
-      {
-        userId?: string;
-        inTermsOfEntityType?: "content" | "place" | "brand" | "user" | "website" | "file";
-        query: string;
-        credentials?: Credentials;
-      },
-      { results: Array<Record<string, unknown>> }
-    >;
-    rerank: FunctionReference<
-      "action",
-      "internal",
-      {
-        userId?: string;
-        inTermsOfEntityType?: "content" | "place" | "brand" | "user" | "website" | "file";
-        tableName?: string;
-        documentIds?: string[];
-        candidates?: Array<{
-          url: string;
-          type?: ContentType;
-          content?: string;
-          documentId?: string;
-          galyaEntityId?: string;
-        }>;
-        credentials?: Credentials;
-      },
-      { results: Array<Record<string, unknown>> }
-    >;
-    ask: FunctionReference<
-      "action",
-      "internal",
-      {
-        userId?: string;
-        inTermsOfEntityType?: "content" | "place" | "brand" | "user" | "website" | "file";
-        query: string;
-        credentials?: Credentials;
-      },
-      unknown
-    >;
-    explain: FunctionReference<
-      "action",
-      "internal",
-      {
-        userId?: string;
-        inTermsOfEntityType?: "content" | "place" | "brand" | "user" | "website" | "file";
-        query: string;
-        domain?: "discovery" | "design" | "decisions" | "data";
-        task?: "coding-agent" | "commerce-agent" | "design-agent" | "insight-agent";
-        credentials?: Credentials;
-      },
-      { explanation: string }
-    >;
-  };
-};
