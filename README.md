@@ -8,7 +8,23 @@ Galya is B2B taste infrastructure for ecommerce. Our proprietary model, GRWM-JEP
 - **Safe reads.** `rerank`, `recommend` and `search` never throw. On any error or timeout they return `source: "fallback"` and your own order.
 - **Your ids.** Items and shoppers use the ids you already have. Nothing to map.
 
-Using a coding agent? Give it [`docs/agent-setup.md`](./docs/agent-setup.md).
+Works on a Convex cloud deployment or a local one (`npx convex dev`, "develop locally", no Convex account needed). The component only makes outgoing calls to `https://api.galya.io`, so nothing has to be reachable from the internet.
+
+## Using a coding agent
+
+From the root of your Convex project, send your agent (Claude Code, Cursor, Codex, ...) this prompt:
+
+```text
+Integrate Galya into this Convex app using the @galya/convex component.
+Install it with: npm install github:GalyaIntelligence/galya-convex
+Then read node_modules/@galya/convex/docs/agent-setup.md and follow it step by step,
+including every check. Use https://galya.io/docs as the API reference.
+Ask me for the Galya key when you need it and have me store it with
+npx convex env set GALYA_API_KEY; never write it to a file.
+Finish with the report described in agent-setup.md.
+```
+
+The full guide the agent follows is [`docs/agent-setup.md`](./docs/agent-setup.md).
 
 ## Install
 
